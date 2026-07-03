@@ -12,13 +12,15 @@ import { STORAGE_STRATEGY_LIST } from 'src/utils/constants';
     {
       provide: STORAGE_STRATEGY_LIST,
       useFactory: (
-        azure: AzureStorageService,
         s3: S3StorageService,
+        azure: AzureStorageService,
         local: LocalStorageService,
       ) => {
-        return [azure, s3, local];
+        return [s3, azure, local];
       },
+      inject: [S3StorageService, AzureStorageService, LocalStorageService],
     },
   ],
+  exports: [STORAGE_STRATEGY_LIST],
 })
 export class StorageModule {}

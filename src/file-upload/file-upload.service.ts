@@ -12,7 +12,7 @@ export class FileUploadService {
     targetStrategy: 'azure' | 's3' | 'local',
   ): Promise<string> {
     const strategy = this.storageStrategies.find(
-      (s) => s.constructor.name.toLowerCase() === targetStrategy,
+      (s) => s.name === targetStrategy,
     );
 
     if (!strategy) {
